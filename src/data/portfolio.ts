@@ -233,6 +233,7 @@ export interface PortfolioData {
     stageTag: string;
     clickHint: string;
     quickDanceLabel: string;
+    modalSummonCallout: string;
     hoverHints: {
       hat: string;
       glove: string;
@@ -249,7 +250,8 @@ export interface PortfolioData {
       | "toeStand"
       | "dodge"
       | "hatTip"
-      | "gloveWave",
+      | "gloveWave"
+      | "pullUp",
       string
     >;
     impatientLines: string[];
@@ -996,6 +998,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       stageTag: "PALCO 3D INTERATIVO",
       clickHint: "Clique no chapéu, luva ou corpo do MJ!",
       quickDanceLabel: "Dançar",
+      modalSummonCallout: "PUXANDO DO PALCO! HEE-HEE! ✨",
       hoverHints: {
         hat: "🎩 Clique no chapéu!",
         glove: "✨ Clique na luva branca!",
@@ -1013,6 +1016,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
         dodge: "DESVIOU!",
         hatTip: "CHAPÉU!",
         gloveWave: "LUVA BRANCA!",
+        pullUp: "PUXANDO!",
       },
       impatientLines: [
         "Bate o pé... ei, ainda aí?",
@@ -1772,6 +1776,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       stageTag: "3D INTERACTIVE STAGE",
       clickHint: "Click MJ's hat, white glove, or body!",
       quickDanceLabel: "Dance",
+      modalSummonCallout: "PULLING IT UP! HEE-HEE! ✨",
       hoverHints: {
         hat: "🎩 Click the fedora!",
         glove: "✨ Click the white glove!",
@@ -1789,6 +1794,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
         dodge: "DODGED!",
         hatTip: "HAT TIP!",
         gloveWave: "WHITE GLOVE!",
+        pullUp: "PULLING UP!",
       },
       impatientLines: [
         "Tapping foot... still there?",

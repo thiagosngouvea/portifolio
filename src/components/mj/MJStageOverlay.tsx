@@ -84,6 +84,7 @@ export function MJStageOverlay({ onOpenSecrets }: MJStageOverlayProps) {
 
   const activeBubbleText = hoverText ?? impatientText ?? (callout ? callout.text : null);
   const bubbleLeftPercent = Math.max(16, Math.min(84, 50 + stageX * 36));
+  const stageZClass = mode === "pullUp" || mode === "dodge" ? "z-[60]" : "z-30";
 
   return (
     <>
@@ -91,7 +92,7 @@ export function MJStageOverlay({ onOpenSecrets }: MJStageOverlayProps) {
       {!stageMinimized && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[270px] sm:h-[330px]"
+          className={`pointer-events-none fixed inset-x-0 bottom-0 ${stageZClass} h-[270px] sm:h-[330px]`}
         >
           {/* Dynamic Speech Bubble anchored over MJ's horizontal stage position */}
           {activeBubbleText && (

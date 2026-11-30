@@ -37,6 +37,9 @@ export function MJCharacter() {
   const beamMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const spotLightRef = useRef<THREE.PointLight>(null);
   const dustPointsRef = useRef<THREE.Points>(null);
+  const pullRingRef = useRef<THREE.Mesh>(null);
+  const lastPullSeqRef = useRef(0);
+  const pullElapsedRef = useRef(0);
 
   const tileRefs = useRef<(THREE.Mesh | null)[]>([]);
 
@@ -125,6 +128,14 @@ export function MJCharacter() {
     const dir = store.scrollDirection;
     const scrollSpd = store.scrollVelocity;
     const targetWorldX = store.stageX * 4.2;
+
+    if (store.pullSeq !== lastPullSeqRef.current) {
+      lastPullSeqRef.current = store.pullSeq;
+      pullElapsedRef.current = 0;
+    }
+    if (mode === "pullUp") {
+      pullElapsedRef.current += dt;
+    }
 
     const stageRoot = stageRootRef.current;
     const pivot = pivotRef.current;
@@ -393,13 +404,78 @@ export function MJCharacter() {
       rShX = -0.65;
       rShZ = -0.5;
       rElX = -0.45;
+    } else if (mode === "pullUp") {
+      // 3-phase "Pull Modal From the Floor + 360° Spin + Showcase Pose"
+      const pe = pullElapsedRef.current;
+
+      if (pe < 0.34) {
+        // Phase 1: Deep crouch & grab glowing floor
+        pelvisY = 0.62;
+        lHipX = -0.55;
+        rHipX = -0.55;
+        lKneeX = 0.98;
+        rKneeX = 0.98;
+        lAnkleX = -0.25;
+        rAnkleX = -0.25;
+        torsoRotX = 0.58;
+        headRotX = -0.25;
+        lShX = -1.15;
+        rShX = -1.15;
+        lShZ = 0.14;
+        rShZ = -0.14;
+        lElX = -0.15;
+        rElX = -0.15;
+      } else if (pe < 0.82) {
+        // Phase 2: Explosive upward pull onto tip-toes!
+        pivotPosY = 0.14;
+        pelvisY = 0.96;
+        lAnkleX = 0.62;
+        rAnkleX = 0.62;
+        lKneeX = 0.02;
+        rKneeX = 0.02;
+        torsoRotX = -0.14;
+        headRotX = -0.16;
+        lShX = -2.65;
+        rShX = -2.65;
+        lShZ = 0.22;
+        rShZ = -0.22;
+        lElX = -0.2;
+        rElX = -0.2;
+      } else if (pe < 1.32) {
+        // Phase 3a: Celebratory 360° spin!
+        pivot.rotation.y += dt * 13.5;
+        pivotRotY = pivot.rotation.y;
+        pelvisY = 0.98;
+        lShX = -0.95;
+        lShZ = 0.35;
+        lElX = -1.1;
+        rShX = -0.95;
+        rShZ = -0.35;
+        rElX = -1.1;
+        rHipX = -0.24;
+        rKneeX = 0.44;
+      } else {
+        // Phase 3b: Iconic showcase freeze pointing up at the summoned modal
+        pelvisY = 0.96;
+        torsoRotY = -0.18;
+        headRotX = -0.12;
+        headRotY = gazeY * 0.4;
+        lShX = -1.35;
+        lShZ = -0.28;
+        lElX = -1.4;
+        rShX = -2.5;
+        rShZ = -0.3;
+        rElX = -0.15;
+        rHipX = -0.1;
+        rKneeX = 0.16;
+      }
     }
 
     const rate = 11 * dt;
     pivot.position.x = THREE.MathUtils.lerp(pivot.position.x, pivotPosX, rate);
     pivot.position.y = THREE.MathUtils.lerp(pivot.position.y, pivotPosY, rate);
     pivot.rotation.x = THREE.MathUtils.lerp(pivot.rotation.x, pivotRotX, rate);
-    if (mode !== "spin") {
+    if (mode !== "spin" && !(mode === "pullUp" && pullElapsedRef.current >= 0.82 && pullElapsedRef.current < 1.32)) {
       const normalizedY = ((pivot.rotation.y + Math.PI) % (Math.PI * 2)) - Math.PI;
       pivot.rotation.y = THREE.MathUtils.lerp(normalizedY, pivotRotY, rate);
     }
@@ -455,9 +531,27 @@ export function MJCharacter() {
         mode === "thriller" ? "#fb7185" : mode === "lean" ? "#ffffff" : "#f5c542"
       );
       beamMatRef.current.opacity =
-        mode === "dance" || mode === "toeStand" || mode === "gloveWave" || mode === "spin"
-          ? 0.72
+        mode === "dance" ||
+        mode === "toeStand" ||
+        mode === "gloveWave" ||
+        mode === "spin" ||
+        mode === "pullUp"
+          ? 0.76
           : 0.45;
+    }
+    if (pullRingRef.current) {
+      const pe = pullElapsedRef.current;
+      const showRing = mode === "pullUp" && pe >= 0.28 && pe <= 1.25;
+      pullRingRef.current.visible = showRing;
+      if (showRing) {
+        const progress = THREE.MathUtils.clamp((pe - 0.28) / 0.72, 0, 1);
+        pullRingRef.current.position.x = stageRoot.position.x;
+        pullRingRef.current.position.y = THREE.MathUtils.lerp(0.08, 2.65, progress);
+        const ringScale = 0.65 + progress * 1.45;
+        pullRingRef.current.scale.set(ringScale, ringScale, 1);
+        const ringMat = pullRingRef.current.material as THREE.MeshBasicMaterial;
+        ringMat.opacity = (1 - progress) * 0.85;
+      }
     }
     if (spotLightRef.current) {
       spotLightRef.current.position.x = stageRoot.position.x + Math.sin(t * 2) * 0.4;
@@ -472,7 +566,12 @@ export function MJCharacter() {
 
     // Illuminate full-width 3D Billie Jean runway tiles right under MJ's loafers!
     const mjWorldX = stageRoot.position.x + pivot.position.x;
-    const isBeatMode = mode === "dance" || mode === "spin" || mode === "toeStand" || mode === "thriller";
+    const isBeatMode =
+      mode === "dance" ||
+      mode === "spin" ||
+      mode === "toeStand" ||
+      mode === "thriller" ||
+      mode === "pullUp";
     tileRefs.current.forEach((mesh, idx) => {
       if (!mesh) return;
       const tile = runwayTiles[idx];
@@ -560,6 +659,23 @@ export function MJCharacter() {
           blending={THREE.AdditiveBlending}
         />
       </points>
+
+      {/* Rising Golden Summon Energy Ring during Modal Pull-Up */}
+      <mesh
+        ref={pullRingRef}
+        visible={false}
+        position={[0, 0.1, 0]}
+        rotation={[Math.PI / 2, 0, 0]}
+      >
+        <torusGeometry args={[0.75, 0.035, 12, 42]} />
+        <meshBasicMaterial
+          color="#fde68a"
+          transparent
+          opacity={0.85}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </mesh>
 
       {/* Full-Width 15x3 Billie Jean Light-Up Runway */}
       <group position={[0, -0.02, 0]}>

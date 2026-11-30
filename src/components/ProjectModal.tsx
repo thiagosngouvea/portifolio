@@ -59,10 +59,10 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: 240, scale: 0.88 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 120, scale: 0.92 }}
+            transition={{ delay: 0.24, type: "spring", stiffness: 250, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
             className="stage-panel stage-corners relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-amber-400/40 bg-[#0b0914] p-6 sm:p-8 shadow-stage-gold"
           >

@@ -7,6 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { Project } from "@/data/portfolio";
 import { useMJInteractions } from "@/hooks/useMJInteractions";
+import { useMJStore } from "@/store/useMJStore";
 import { BillieJeanFloorTrail } from "./mj/BillieJeanFloorTrail";
 import { ChoreoBanner } from "./mj/ChoreoBanner";
 import { SecretChoreosModal } from "./mj/SecretChoreosModal";
@@ -59,16 +60,39 @@ function PortfolioContent() {
     showToast(data.toast.emailCopied);
   }, [data.profile.email, data.toast.emailCopied, showToast]);
 
+  const openProject = useCallback(
+    (projectId: string) => {
+      useMJStore.getState().triggerModalSummon(data.mj.modalSummonCallout);
+      setSelectedProjectId(projectId);
+    },
+    [data.mj.modalSummonCallout]
+  );
+
+  const openSecrets = useCallback(() => {
+    useMJStore.getState().triggerModalSummon(data.mj.modalSummonCallout);
+    setSecretsOpen(true);
+  }, [data.mj.modalSummonCallout]);
+
+  const openPalette = useCallback(() => {
+    useMJStore.getState().triggerModalSummon(data.mj.modalSummonCallout);
+    setPaletteOpen(true);
+  }, [data.mj.modalSummonCallout]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setPaletteOpen((prev) => !prev);
+        setPaletteOpen((prev) => {
+          if (!prev) {
+            useMJStore.getState().triggerModalSummon(data.mj.modalSummonCallout);
+          }
+          return !prev;
+        });
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [data.mj.modalSummonCallout]);
 
   return (
     <div className="relative min-h-screen flex flex-col">
@@ -79,37 +103,29 @@ function PortfolioContent() {
       {/* GSAP Choreography Unlock Marquee */}
       <ChoreoBanner />
 
-      <Navbar
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenSecrets={() => setSecretsOpen(true)}
-      />
+      <Navbar onOpenPalette={openPalette} onOpenSecrets={openSecrets} />
 
       <main className="flex-1">
         <HeroSection
           onNavigate={handleNavigate}
-          onSelectProject={(id) => setSelectedProjectId(id)}
-          onOpenPalette={() => setPaletteOpen(true)}
-          onOpenSecrets={() => setSecretsOpen(true)}
+          onSelectProject={openProject}
+          onOpenPalette={openPalette}
+          onOpenSecrets={openSecrets}
         />
 
-        <ProjectsSection onSelectProject={(project) => setSelectedProjectId(project.id)} />
+        <ProjectsSection onSelectProject={(project) => openProject(project.id)} />
 
-        <SkillsMatrixSection
-          onSelectProjectById={(projectId) => setSelectedProjectId(projectId)}
-        />
+        <SkillsMatrixSection onSelectProjectById={openProject} />
 
         <ExperienceSection />
 
         <ContactSection onCopyEmail={handleCopyEmail} />
       </main>
 
-      <Footer
-        onOpenPalette={() => setPaletteOpen(true)}
-        onOpenSecrets={() => setSecretsOpen(true)}
-      />
+      <Footer onOpenPalette={openPalette} onOpenSecrets={openSecrets} />
 
       {/* Persistent Interactive 3D Three.js MJ Stage */}
-      <MJStageOverlay onOpenSecrets={() => setSecretsOpen(true)} />
+      <MJStageOverlay onOpenSecrets={openSecrets} />
 
       <ProjectModal
         project={selectedProject}
@@ -129,9 +145,9 @@ function PortfolioContent() {
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onNavigate={handleNavigate}
-        onSelectProject={(project) => setSelectedProjectId(project.id)}
+        onSelectProject={(project) => openProject(project.id)}
         onCopyEmail={handleCopyEmail}
-        onOpenSecrets={() => setSecretsOpen(true)}
+        onOpenSecrets={openSecrets}
       />
 
       {/* Floating Gold Stage Toast */}

@@ -14,7 +14,8 @@ export type MJMode =
   | "toeStand"
   | "dodge"
   | "hatTip"
-  | "gloveWave";
+  | "gloveWave"
+  | "pullUp";
 
 export type ChoreoId =
   | "smooth-lean"
@@ -112,12 +113,14 @@ interface MJStoreState {
   soundEnabled: boolean;
   stageMinimized: boolean;
   beatPulseCount: number;
+  pullSeq: number;
 
   setStageX: (x: number) => void;
   setHoveredPart: (part: HoveredPart) => void;
   triggerHatTip: () => void;
   triggerGloveWave: () => void;
   triggerQuickDance: () => void;
+  triggerModalSummon: (calloutText?: string) => void;
   triggerScrollMoonwalk: (deltaY: number) => void;
   registerClick: () => void;
   checkIdle: () => void;
@@ -174,6 +177,7 @@ export const useMJStore = create<MJStoreState>((set, get) => ({
   soundEnabled: false,
   stageMinimized: false,
   beatPulseCount: 0,
+  pullSeq: 0,
 
   setStageX: (x: number) => {
     const clamped = Math.max(-0.85, Math.min(0.85, x));
@@ -222,6 +226,23 @@ export const useMJStore = create<MJStoreState>((set, get) => ({
       callout: { id: calloutSeq++, text: "BILLIE JEAN GROOVE! 🕺" },
     });
     scheduleIdleReset(set, get, 4500, ["dance"]);
+  },
+
+  triggerModalSummon: (calloutText?: string) => {
+    const state = get();
+    if (state.soundEnabled) playMJEffect("unlock");
+    set({
+      mode: "pullUp",
+      stageX: 0,
+      lastActivityAt: Date.now(),
+      pullSeq: state.pullSeq + 1,
+      beatPulseCount: state.beatPulseCount + 1,
+      callout: {
+        id: calloutSeq++,
+        text: calloutText ?? "PULL IT UP! HEE-HEE! ✨",
+      },
+    });
+    scheduleIdleReset(set, get, 2100, ["pullUp"]);
   },
 
   triggerScrollMoonwalk: (deltaY: number) => {

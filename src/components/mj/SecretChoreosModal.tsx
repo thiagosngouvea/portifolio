@@ -48,10 +48,10 @@ export function SecretChoreosModal({ open, onClose }: SecretChoreosModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="secrets-modal-title"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: 240, scale: 0.88 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 120, scale: 0.92 }}
+            transition={{ delay: 0.24, type: "spring", stiffness: 250, damping: 24 }}
             onClick={(e) => e.stopPropagation()}
             className="stage-panel stage-corners relative max-h-[88vh] w-full max-w-2xl overflow-y-auto border-amber-400/45 bg-[#0c0a14] p-6 sm:p-8 shadow-stage-gold"
           >

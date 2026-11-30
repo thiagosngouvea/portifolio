@@ -278,10 +278,10 @@ export function CommandPalette({
             role="dialog"
             aria-modal="true"
             aria-label="Command Palette"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
+            initial={{ opacity: 0, y: 220, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.16 }}
+            exit={{ opacity: 0, y: 100, scale: 0.94 }}
+            transition={{ delay: 0.18, type: "spring", stiffness: 270, damping: 25 }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
             className="stage-panel relative w-full max-w-xl overflow-hidden border-amber-400/45 bg-[#0b0914] shadow-stage-gold"
