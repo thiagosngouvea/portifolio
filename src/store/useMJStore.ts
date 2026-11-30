@@ -12,13 +12,17 @@ export type MJMode =
   | "spin"
   | "thriller"
   | "toeStand"
-  | "dodge";
+  | "dodge"
+  | "hatTip"
+  | "gloveWave";
 
 export type ChoreoId =
   | "smooth-lean"
   | "super-spin"
   | "thriller-groove"
   | "billie-toe";
+
+export type HoveredPart = "none" | "hat" | "glove" | "body";
 
 export interface ChoreoDefinition {
   id: ChoreoId;
@@ -93,6 +97,8 @@ interface CalloutState {
 
 interface MJStoreState {
   mode: MJMode;
+  stageX: number;
+  hoveredPart: HoveredPart;
   scrollVelocity: number;
   scrollDirection: 1 | -1;
   lastScrollAt: number;
@@ -107,6 +113,11 @@ interface MJStoreState {
   stageMinimized: boolean;
   beatPulseCount: number;
 
+  setStageX: (x: number) => void;
+  setHoveredPart: (part: HoveredPart) => void;
+  triggerHatTip: () => void;
+  triggerGloveWave: () => void;
+  triggerQuickDance: () => void;
   triggerScrollMoonwalk: (deltaY: number) => void;
   registerClick: () => void;
   checkIdle: () => void;
@@ -148,6 +159,8 @@ const SPECIAL_MODES: MJMode[] = ["lean", "spin", "thriller", "toeStand"];
 
 export const useMJStore = create<MJStoreState>((set, get) => ({
   mode: "idle",
+  stageX: 0.45,
+  hoveredPart: "none",
   scrollVelocity: 0,
   scrollDirection: 1,
   lastScrollAt: 0,
@@ -162,20 +175,76 @@ export const useMJStore = create<MJStoreState>((set, get) => ({
   stageMinimized: false,
   beatPulseCount: 0,
 
+  setStageX: (x: number) => {
+    const clamped = Math.max(-0.85, Math.min(0.85, x));
+    if (Math.abs(clamped - get().stageX) > 0.015) {
+      set({ stageX: clamped });
+    }
+  },
+
+  setHoveredPart: (part: HoveredPart) => {
+    if (get().hoveredPart !== part) {
+      set({ hoveredPart: part });
+    }
+  },
+
+  triggerHatTip: () => {
+    const state = get();
+    if (state.soundEnabled) playMJEffect("snap");
+    set({
+      mode: "hatTip",
+      lastActivityAt: Date.now(),
+      beatPulseCount: state.beatPulseCount + 1,
+      callout: { id: calloutSeq++, text: "HEE-HEE! 🎩" },
+    });
+    scheduleIdleReset(set, get, 1800, ["hatTip"]);
+  },
+
+  triggerGloveWave: () => {
+    const state = get();
+    if (state.soundEnabled) playMJEffect("unlock");
+    set({
+      mode: "gloveWave",
+      lastActivityAt: Date.now(),
+      beatPulseCount: state.beatPulseCount + 1,
+      callout: { id: calloutSeq++, text: "OW! SHAMONE! ✨" },
+    });
+    scheduleIdleReset(set, get, 2200, ["gloveWave"]);
+  },
+
+  triggerQuickDance: () => {
+    const state = get();
+    if (state.soundEnabled) playMJEffect("dance");
+    set({
+      mode: "dance",
+      lastActivityAt: Date.now(),
+      beatPulseCount: state.beatPulseCount + 1,
+      callout: { id: calloutSeq++, text: "BILLIE JEAN GROOVE! 🕺" },
+    });
+    scheduleIdleReset(set, get, 4500, ["dance"]);
+  },
+
   triggerScrollMoonwalk: (deltaY: number) => {
     const now = Date.now();
     const state = get();
     const dir: 1 | -1 = deltaY >= 0 ? 1 : -1;
     const clampedSpeed = Math.min(3.5, Math.max(0.6, Math.abs(deltaY) / 25));
 
+    // Glide horizontally across the full-width runway while moonwalking
+    const step = Math.sign(deltaY) * Math.min(0.08, Math.abs(deltaY) * 0.0007);
+    let nextStageX = state.stageX - step;
+    if (nextStageX < -0.78) nextStageX = 0.78;
+    if (nextStageX > 0.78) nextStageX = -0.78;
+
     // Don't interrupt an active secret choreography or dance
     if (SPECIAL_MODES.includes(state.mode) || state.mode === "dance") {
-      set({ lastActivityAt: now, scrollDirection: dir });
+      set({ lastActivityAt: now, scrollDirection: dir, stageX: nextStageX });
       return;
     }
 
     set({
       mode: "moonwalk",
+      stageX: nextStageX,
       scrollVelocity: clampedSpeed,
       scrollDirection: dir,
       lastScrollAt: now,

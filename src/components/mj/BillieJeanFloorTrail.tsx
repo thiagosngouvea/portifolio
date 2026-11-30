@@ -39,6 +39,7 @@ export function BillieJeanFloorTrail() {
 
     const tiles = new Map<string, LitTile>();
     const particles: SparkleParticle[] = [];
+    const cursor = { x: -9999, y: -9999, lastX: 0, lastY: 0, active: false };
     let rafId = 0;
     let beatTimer = 0;
 
@@ -59,15 +60,15 @@ export function BillieJeanFloorTrail() {
     const spawnSparkles = (x: number, y: number, count: number, crimson = false) => {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 0.7 + Math.random() * 2.2;
+        const speed = 0.8 + Math.random() * 2.5;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.8,
+          vy: Math.sin(angle) * speed - 0.9,
           life: 0,
-          maxLife: 28 + Math.random() * 24,
-          size: 1.5 + Math.random() * 2.3,
+          maxLife: 26 + Math.random() * 24,
+          size: 1.5 + Math.random() * 2.4,
           color: crimson
             ? "#fb7185"
             : i % 3 === 0
@@ -75,8 +76,8 @@ export function BillieJeanFloorTrail() {
               : "#f5c542",
         });
       }
-      if (particles.length > 140) {
-        particles.splice(0, particles.length - 140);
+      if (particles.length > 160) {
+        particles.splice(0, particles.length - 160);
       }
     };
 
@@ -92,19 +93,32 @@ export function BillieJeanFloorTrail() {
     };
 
     const onMouseMove = (e: MouseEvent) => {
+      const speed = Math.hypot(e.clientX - cursor.lastX, e.clientY - cursor.lastY);
+      cursor.lastX = e.clientX;
+      cursor.lastY = e.clientY;
+      cursor.x = e.clientX;
+      cursor.y = e.clientY;
+      cursor.active = true;
+
+      const boost = Math.min(1, 0.78 + speed * 0.015);
       const col = Math.floor(e.clientX / TILE_SIZE);
       const row = Math.floor(e.clientY / TILE_SIZE);
       const mode = useMJStore.getState().mode;
       const isThriller = mode === "thriller";
-      lightTile(col, row, 1, isThriller ? "crimson" : "gold");
-      lightTile(col - 1, row, 0.35, "ivory");
-      lightTile(col + 1, row, 0.35, "ivory");
-      lightTile(col, row - 1, 0.35, isThriller ? "crimson" : "gold");
-      lightTile(col, row + 1, 0.35, isThriller ? "crimson" : "gold");
 
-      if (!reduceMotion && Math.random() < 0.35) {
-        spawnSparkles(e.clientX, e.clientY, 1, isThriller);
+      lightTile(col, row, boost, isThriller ? "crimson" : "gold");
+      lightTile(col - 1, row, boost * 0.4, "ivory");
+      lightTile(col + 1, row, boost * 0.4, "ivory");
+      lightTile(col, row - 1, boost * 0.4, isThriller ? "crimson" : "gold");
+      lightTile(col, row + 1, boost * 0.4, isThriller ? "crimson" : "gold");
+
+      if (!reduceMotion && (speed > 18 || Math.random() < 0.35)) {
+        spawnSparkles(e.clientX, e.clientY, speed > 28 ? 2 : 1, isThriller);
       }
+    };
+
+    const onMouseLeave = () => {
+      cursor.active = false;
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -120,14 +134,14 @@ export function BillieJeanFloorTrail() {
           lightTile(
             col + dx,
             row + dy,
-            dist === 0 ? 1 : dist === 1 ? 0.72 : 0.42,
+            dist === 0 ? 1 : dist === 1 ? 0.78 : 0.45,
             dist === 0 ? "ivory" : mainHue
           );
         }
       }
 
       if (!reduceMotion) {
-        spawnSparkles(e.clientX, e.clientY, 8, isThriller);
+        spawnSparkles(e.clientX, e.clientY, 10, isThriller);
       }
     };
 
@@ -149,11 +163,21 @@ export function BillieJeanFloorTrail() {
       ctx.fillStyle = topSpot;
       ctx.fillRect(0, 0, width, height);
 
+      // Soft cursor bloom halo
+      if (cursor.active) {
+        const halo = ctx.createRadialGradient(cursor.x, cursor.y, 4, cursor.x, cursor.y, 160);
+        halo.addColorStop(0, "rgba(245, 197, 66, 0.14)");
+        halo.addColorStop(0.55, "rgba(255, 251, 235, 0.04)");
+        halo.addColorStop(1, "rgba(7, 6, 11, 0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(cursor.x - 160, cursor.y - 160, 320, 320);
+      }
+
       // Subtle architectural Billie Jean grid lines
       const cols = Math.ceil(width / TILE_SIZE);
       const rows = Math.ceil(height / TILE_SIZE);
 
-      ctx.strokeStyle = "rgba(245, 197, 66, 0.04)";
+      ctx.strokeStyle = "rgba(245, 197, 66, 0.045)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let c = 0; c <= cols; c++) {
@@ -175,22 +199,23 @@ export function BillieJeanFloorTrail() {
         (mode === "dance" ||
           mode === "spin" ||
           mode === "toeStand" ||
-          mode === "thriller")
+          mode === "thriller" ||
+          mode === "gloveWave")
       ) {
         beatTimer += 1;
-        if (beatTimer % 10 === 0) {
+        if (beatTimer % 8 === 0) {
           const randCol = Math.floor(Math.random() * cols);
           const randRow = Math.floor(Math.random() * rows);
           lightTile(
             randCol,
             randRow,
-            0.78,
+            0.84,
             mode === "thriller" ? "crimson" : randCol % 2 === 0 ? "gold" : "ivory"
           );
         }
       }
 
-      // Draw & decay illuminated sidewalk tiles
+      // Draw & decay bevelled illuminated sidewalk tiles
       tiles.forEach((tile, key) => {
         const [colStr, rowStr] = key.split(",");
         const x = Number(colStr) * TILE_SIZE;
@@ -199,27 +224,32 @@ export function BillieJeanFloorTrail() {
 
         const fillRgb =
           tile.hue === "crimson"
-            ? `rgba(225, 29, 72, ${alpha * 0.24})`
+            ? `rgba(225, 29, 72, ${alpha * 0.28})`
             : tile.hue === "ivory"
-              ? `rgba(255, 251, 235, ${alpha * 0.24})`
-              : `rgba(245, 197, 66, ${alpha * 0.26})`;
+              ? `rgba(255, 251, 235, ${alpha * 0.28})`
+              : `rgba(245, 197, 66, ${alpha * 0.3})`;
 
         const borderRgb =
           tile.hue === "crimson"
-            ? `rgba(251, 113, 133, ${alpha * 0.65})`
+            ? `rgba(251, 113, 133, ${alpha * 0.78})`
             : tile.hue === "ivory"
-              ? `rgba(254, 243, 199, ${alpha * 0.65})`
-              : `rgba(245, 197, 66, ${alpha * 0.72})`;
+              ? `rgba(254, 243, 199, ${alpha * 0.78})`
+              : `rgba(245, 197, 66, ${alpha * 0.85})`;
 
         ctx.fillStyle = fillRgb;
         ctx.fillRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4);
 
+        // Inner bevelled glass highlight
         ctx.strokeStyle = borderRgb;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.5;
         ctx.strokeRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4);
 
+        ctx.strokeStyle = `rgba(255, 251, 235, ${alpha * 0.25})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 6, y + 6, TILE_SIZE - 12, TILE_SIZE - 12);
+
         if (animate) {
-          tile.intensity -= 0.022;
+          tile.intensity -= 0.02;
           if (tile.intensity <= 0.01) {
             tiles.delete(key);
           }
@@ -272,6 +302,7 @@ export function BillieJeanFloorTrail() {
 
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseleave", onMouseLeave);
     window.addEventListener("pointerdown", onPointerDown);
     mediaQuery.addEventListener("change", onMotionChange);
 
@@ -279,6 +310,7 @@ export function BillieJeanFloorTrail() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseleave", onMouseLeave);
       window.removeEventListener("pointerdown", onPointerDown);
       mediaQuery.removeEventListener("change", onMotionChange);
     };

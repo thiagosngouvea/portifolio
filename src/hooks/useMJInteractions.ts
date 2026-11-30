@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { mjPointer } from "@/lib/mjPointer";
 import { CHOREOS, useMJStore } from "@/store/useMJStore";
 
 const SECRET_WORDS = [
@@ -43,12 +44,22 @@ export function useMJInteractions() {
       }
     };
 
-    const handlePointerMove = () => {
+    const handlePointerMove = (e: PointerEvent) => {
+      if (window.innerWidth > 0 && window.innerHeight > 0) {
+        mjPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        mjPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        mjPointer.active = true;
+      }
+
       const now = Date.now();
       if (now - lastMoveStamp > 250) {
         lastMoveStamp = now;
         useMJStore.getState().recordActivity();
       }
+    };
+
+    const handlePointerLeave = () => {
+      mjPointer.active = false;
     };
 
     const handlePointerDown = (e: PointerEvent) => {
@@ -102,6 +113,7 @@ export function useMJInteractions() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("wheel", handleWheel, { passive: true });
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerleave", handlePointerLeave);
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("keydown", handleKeyDown);
 
@@ -110,6 +122,7 @@ export function useMJInteractions() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
     };

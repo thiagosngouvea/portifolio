@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
@@ -13,28 +13,44 @@ interface MJStageOverlayProps {
 }
 
 export function MJStageOverlay({ onOpenSecrets }: MJStageOverlayProps) {
-  const { lang, data } = useLanguage();
+  const { data } = useLanguage();
   const mode = useMJStore((s) => s.mode);
+  const stageX = useMJStore((s) => s.stageX);
+  const hoveredPart = useMJStore((s) => s.hoveredPart);
   const unlockedChoreos = useMJStore((s) => s.unlockedChoreos);
   const callout = useMJStore((s) => s.callout);
   const stageMinimized = useMJStore((s) => s.stageMinimized);
   const beatPulseCount = useMJStore((s) => s.beatPulseCount);
   const toggleStageMinimized = useMJStore((s) => s.toggleStageMinimized);
+  const triggerQuickDance = useMJStore((s) => s.triggerQuickDance);
   const playChoreo = useMJStore((s) => s.playChoreo);
 
-  const dockRef = useRef<HTMLDivElement | null>(null);
+  const [eventSource, setEventSource] = useState<HTMLElement | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
   const bubbleRef = useRef<HTMLDivElement | null>(null);
 
-  // Beat pulse animation on click streaks & choreo activations
   useEffect(() => {
-    if (!dockRef.current || beatPulseCount === 0) return;
+    setEventSource(document.body);
+  }, []);
+
+  // Show pointer cursor when hovering directly over MJ's hat, glove, or body
+  useEffect(() => {
+    document.body.style.cursor = hoveredPart !== "none" ? "pointer" : "";
+    return () => {
+      document.body.style.cursor = "";
+    };
+  }, [hoveredPart]);
+
+  // Beat pulse animation on control pill
+  useEffect(() => {
+    if (!pillRef.current || beatPulseCount === 0) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        dockRef.current,
-        { scale: 1.035 },
+        pillRef.current,
+        { scale: 1.04 },
         { scale: 1, duration: 0.35, ease: "elastic.out(1, 0.5)" }
       );
-    }, dockRef);
+    }, pillRef);
     return () => ctx.revert();
   }, [beatPulseCount]);
 
@@ -52,123 +68,128 @@ export function MJStageOverlay({ onOpenSecrets }: MJStageOverlayProps) {
   }, [callout]);
 
   const modeLabel = data.mj.modeLabels[mode];
+  const hoverText =
+    hoveredPart === "hat"
+      ? data.mj.hoverHints.hat
+      : hoveredPart === "glove"
+        ? data.mj.hoverHints.glove
+        : hoveredPart === "body"
+          ? data.mj.hoverHints.body
+          : null;
+
   const impatientText =
     mode === "impatient"
       ? data.mj.impatientLines[beatPulseCount % data.mj.impatientLines.length]
       : null;
-  const activeBubbleText = impatientText ?? (callout ? callout.text : null);
 
-  if (stageMinimized) {
-    return (
-      <div
-        data-no-mj-click="true"
-        className="fixed bottom-4 right-4 z-30 flex items-center gap-2"
-      >
-        <button
-          type="button"
-          onClick={toggleStageMinimized}
-          className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-[#120f1c]/95 px-4 py-2 font-mono text-xs text-amber-200 shadow-stage-gold backdrop-blur-md transition-all hover:border-amber-300"
-        >
-          <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-          <span>MJ Stage • {modeLabel}</span>
-          <ChevronUp className="h-3.5 w-3.5" />
-        </button>
-      </div>
-    );
-  }
+  const activeBubbleText = hoverText ?? impatientText ?? (callout ? callout.text : null);
+  const bubbleLeftPercent = Math.max(16, Math.min(84, 50 + stageX * 36));
 
   return (
-    <div
-      ref={dockRef}
-      data-no-mj-click="true"
-      className="fixed bottom-4 right-4 z-30 w-60 sm:w-64"
-    >
-      {/* Speech Bubble Callout */}
-      {activeBubbleText && (
+    <>
+      {/* Full-Width Non-Blocking 3D Interactive Stage */}
+      {!stageMinimized && (
         <div
-          ref={bubbleRef}
-          className="mb-2 rounded-xl border border-amber-400/45 bg-[#120f1c]/95 px-3 py-1.5 text-center font-mono text-[11px] font-semibold text-amber-200 shadow-stage-gold backdrop-blur-md"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[270px] sm:h-[330px]"
         >
-          {activeBubbleText}
-        </div>
-      )}
-
-      <div className="stage-panel stage-corners overflow-hidden border-amber-400/35 bg-[#0c0a14]/90 shadow-stage-gold">
-        {/* Top Stage HUD */}
-        <div className="flex items-center justify-between border-b border-amber-400/20 bg-[#07060b]/90 px-3 py-2">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span
-              className={`h-2 w-2 shrink-0 rounded-full ${
-                mode === "thriller"
-                  ? "bg-rose-500 animate-ping"
-                  : mode === "idle"
-                    ? "bg-amber-400"
-                    : "bg-amber-300 animate-pulse"
-              }`}
-            />
-            <span className="truncate font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-200">
-              {modeLabel}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onOpenSecrets}
-              title={data.mj.secrets.title}
-              className="inline-flex items-center gap-1 rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-200 hover:bg-amber-400/20"
+          {/* Dynamic Speech Bubble anchored over MJ's horizontal stage position */}
+          {activeBubbleText && (
+            <div
+              ref={bubbleRef}
+              style={{ left: `${bubbleLeftPercent}%` }}
+              className="pointer-events-none absolute bottom-[225px] sm:bottom-[265px] -translate-x-1/2 whitespace-nowrap rounded-xl border border-amber-400/50 bg-[#120f1c]/95 px-3 py-1.5 font-mono text-[11px] font-semibold text-amber-200 shadow-stage-gold backdrop-blur-md transition-[left] duration-150"
             >
-              <Sparkles className="h-3 w-3" />
-              <span>
-                {unlockedChoreos.length}/{CHOREOS.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleStageMinimized}
-              aria-label="Minimize 3D MJ Stage"
-              className="rounded-md p-1 text-slate-400 hover:bg-white/5 hover:text-amber-200"
-            >
-              <ChevronDown className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
+              {activeBubbleText}
+            </div>
+          )}
 
-        {/* React Three Fiber 3D Canvas */}
-        <div className="relative h-48 w-full bg-[radial-gradient(circle_at_50%_20%,rgba(245,197,66,0.14),rgba(7,6,11,0.95)_75%)]">
           <Canvas
-            camera={{ position: [0, 1.25, 3.85], fov: 38 }}
+            eventSource={eventSource ?? undefined}
+            eventPrefix="client"
+            shadows
+            camera={{ position: [0, 1.38, 6.2], fov: 32 }}
             dpr={[1, 1.75]}
             gl={{ antialias: true, alpha: true }}
+            style={{ pointerEvents: "none" }}
           >
             <MJCharacter />
           </Canvas>
         </div>
+      )}
 
-        {/* Bottom Choreo Strip */}
-        <div className="border-t border-amber-400/15 bg-[#07060b]/90 px-2.5 py-2">
-          {unlockedChoreos.length > 0 ? (
-            <div className="flex flex-wrap gap-1">
-              {CHOREOS.filter((c) => unlockedChoreos.includes(c.id)).map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => playChoreo(c.id)}
-                  className="rounded border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-200 transition-colors hover:bg-amber-400/25"
-                >
-                  {c.code}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="truncate font-mono text-[10px] text-slate-400">
-              {lang === "pt"
-                ? 'Dica: digite "heehee" ou "smooth"'
-                : 'Tip: type "heehee" or "smooth"'}
-            </div>
-          )}
+      {/* Compact Floating Stage Control Pill */}
+      <div
+        ref={pillRef}
+        data-no-mj-click="true"
+        className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2"
+      >
+        {/* Unlocked Choreo Quick-Replay Chips */}
+        {!stageMinimized && unlockedChoreos.length > 0 && (
+          <div className="flex flex-wrap justify-end gap-1">
+            {CHOREOS.filter((c) => unlockedChoreos.includes(c.id)).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => playChoreo(c.id)}
+                className="rounded-lg border border-amber-400/35 bg-[#120f1c]/90 px-2 py-1 font-mono text-[10px] text-amber-200 shadow-sm backdrop-blur-md transition-colors hover:border-amber-300 hover:bg-amber-400/20"
+              >
+                {c.code}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex items-center gap-1.5 rounded-full border border-amber-400/45 bg-[#120f1c]/95 px-3 py-1.5 shadow-stage-gold backdrop-blur-xl">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              mode === "thriller"
+                ? "bg-rose-500 animate-ping"
+                : mode === "idle"
+                  ? "bg-amber-400"
+                  : "bg-amber-300 animate-pulse"
+            }`}
+          />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-200">
+            {modeLabel}
+          </span>
+
+          <span className="h-3.5 w-px bg-amber-400/25 mx-0.5" />
+
+          <button
+            type="button"
+            onClick={triggerQuickDance}
+            className="rounded-full bg-gradient-to-r from-amber-400 to-rose-400 px-2.5 py-0.5 font-mono text-[10px] font-bold text-slate-950 transition-transform hover:scale-105"
+          >
+            {data.mj.quickDanceLabel}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSecrets}
+            title={data.mj.secrets.title}
+            className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-200 hover:bg-amber-400/20"
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>
+              {unlockedChoreos.length}/{CHOREOS.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleStageMinimized}
+            aria-label={stageMinimized ? "Expand 3D MJ Stage" : "Minimize 3D MJ Stage"}
+            className="rounded-full p-1 text-slate-300 hover:bg-white/10 hover:text-amber-200"
+          >
+            {stageMinimized ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
+          </button>
         </div>
       </div>
-    </div>
+    </>
   );
 }

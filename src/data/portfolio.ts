@@ -231,8 +231,25 @@ export interface PortfolioData {
   };
   mj: {
     stageTag: string;
+    clickHint: string;
+    quickDanceLabel: string;
+    hoverHints: {
+      hat: string;
+      glove: string;
+      body: string;
+    };
     modeLabels: Record<
-      "idle" | "moonwalk" | "dance" | "impatient" | "lean" | "spin" | "thriller" | "toeStand" | "dodge",
+      | "idle"
+      | "moonwalk"
+      | "dance"
+      | "impatient"
+      | "lean"
+      | "spin"
+      | "thriller"
+      | "toeStand"
+      | "dodge"
+      | "hatTip"
+      | "gloveWave",
       string
     >;
     impatientLines: string[];
@@ -977,6 +994,13 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
     },
     mj: {
       stageTag: "PALCO 3D INTERATIVO",
+      clickHint: "Clique no chapéu, luva ou corpo do MJ!",
+      quickDanceLabel: "Dançar",
+      hoverHints: {
+        hat: "🎩 Clique no chapéu!",
+        glove: "✨ Clique na luva branca!",
+        body: "🕺 Clique para dançar!",
+      },
       modeLabels: {
         idle: "NO PALCO",
         moonwalk: "MOONWALK",
@@ -987,6 +1011,8 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
         thriller: "THRILLER",
         toeStand: "TIP-TOE",
         dodge: "DESVIOU!",
+        hatTip: "CHAPÉU!",
+        gloveWave: "LUVA BRANCA!",
       },
       impatientLines: [
         "Bate o pé... ei, ainda aí?",
@@ -1744,6 +1770,13 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
     },
     mj: {
       stageTag: "3D INTERACTIVE STAGE",
+      clickHint: "Click MJ's hat, white glove, or body!",
+      quickDanceLabel: "Dance",
+      hoverHints: {
+        hat: "🎩 Click the fedora!",
+        glove: "✨ Click the white glove!",
+        body: "🕺 Click to dance!",
+      },
       modeLabels: {
         idle: "ON STAGE",
         moonwalk: "MOONWALK",
@@ -1754,6 +1787,8 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
         thriller: "THRILLER",
         toeStand: "TIP-TOE",
         dodge: "DODGED!",
+        hatTip: "HAT TIP!",
+        gloveWave: "WHITE GLOVE!",
       },
       impatientLines: [
         "Tapping foot... still there?",
