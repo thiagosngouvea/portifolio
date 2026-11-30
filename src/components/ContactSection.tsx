@@ -77,7 +77,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
     <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="space-y-3 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
           {data.contact.eyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
@@ -89,7 +89,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
       <div className="mt-10 grid gap-6 lg:grid-cols-12">
         {/* Left Column: Direct Copy & Social Links */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="cyber-panel p-6 space-y-4">
+          <div className="stage-panel p-6 space-y-4">
             <div>
               <h3 className="font-display text-xl font-bold text-white">
                 {data.contact.directTitle}
@@ -97,9 +97,9 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
               <p className="mt-1 text-sm text-slate-300">{data.contact.directSubtitle}</p>
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-[#060b16] p-3.5">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-400/30 bg-[#07060b] p-3.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <Mail className="h-4 w-4 shrink-0 text-cyan-400" />
+                <Mail className="h-4 w-4 shrink-0 text-amber-400" />
                 <span className="truncate font-mono text-sm text-slate-100">
                   {data.profile.email}
                 </span>
@@ -109,8 +109,8 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                 onClick={handleCopy}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-all ${
                   copied
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
-                    : "bg-cyan-500/15 text-cyan-200 border border-cyan-500/30 hover:bg-cyan-500/25"
+                    ? "bg-amber-400/25 text-amber-200 border border-amber-300/60"
+                    : "bg-amber-400/15 text-amber-200 border border-amber-400/30 hover:bg-amber-400/25"
                 }`}
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -121,8 +121,8 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
             </div>
 
             {/* Availability */}
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase text-emerald-300">
+            <div className="rounded-xl border border-amber-400/25 bg-amber-400/5 p-4">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase text-amber-300">
                 <Radio className="h-4 w-4 animate-pulse" />
                 {data.contact.availabilityTitle}
               </div>
@@ -131,7 +131,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
           </div>
 
           {/* Direct Channels & Socials */}
-          <div className="cyber-panel p-6">
+          <div className="stage-panel p-6">
             <div className="font-mono text-xs uppercase text-slate-400 mb-3">
               {data.contact.socialsTitle}
             </div>
@@ -140,10 +140,10 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                 href={data.profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#060b16] px-4 py-3 text-sm text-slate-200 transition-all hover:border-cyan-400/50 hover:text-cyan-300"
+                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#07060b] px-4 py-3 text-sm text-slate-200 transition-all hover:border-amber-400/50 hover:text-amber-200"
               >
                 <span className="flex items-center gap-2.5 font-medium">
-                  <Linkedin className="h-4 w-4 text-cyan-400" />
+                  <Linkedin className="h-4 w-4 text-amber-400" />
                   LinkedIn
                 </span>
                 <span className="font-mono text-xs text-slate-400">thiago-gouvêa</span>
@@ -153,10 +153,10 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                 href={data.profile.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#060b16] px-4 py-3 text-sm text-slate-200 transition-all hover:border-emerald-400/50 hover:text-emerald-300"
+                className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#07060b] px-4 py-3 text-sm text-slate-200 transition-all hover:border-amber-400/50 hover:text-amber-200"
               >
                 <span className="flex items-center gap-2.5 font-medium">
-                  <MessageCircle className="h-4 w-4 text-emerald-400" />
+                  <MessageCircle className="h-4 w-4 text-yellow-200" />
                   WhatsApp
                 </span>
                 <span className="font-mono text-xs text-slate-400">{data.profile.phone}</span>
@@ -167,19 +167,19 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                   href={data.profile.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#060b16] px-4 py-3 text-sm text-slate-200 transition-all hover:border-cyan-400/50 hover:text-cyan-300"
+                  className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#07060b] px-4 py-3 text-sm text-slate-200 transition-all hover:border-amber-400/50 hover:text-amber-200"
                 >
                   <span className="flex items-center gap-2.5 font-medium">
-                    <Github className="h-4 w-4 text-violet-400" />
+                    <Github className="h-4 w-4 text-rose-400" />
                     GitHub
                   </span>
                   <span className="font-mono text-xs text-slate-400">Repos</span>
                 </a>
               )}
 
-              <div className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#060b16]/70 px-4 py-3 text-sm text-slate-300">
+              <div className="flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#07060b]/80 px-4 py-3 text-sm text-slate-300">
                 <span className="flex items-center gap-2.5 font-medium">
-                  <MapPin className="h-4 w-4 text-violet-400" />
+                  <MapPin className="h-4 w-4 text-rose-400" />
                   {data.contact.locationLabel}
                 </span>
                 <span className="font-mono text-xs text-slate-400">Caruaru, PE</span>
@@ -190,14 +190,14 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
 
         {/* Right Column: Encrypted Contact Form */}
         <div className="lg:col-span-7">
-          <div className="cyber-panel hud-corners p-6 sm:p-8 border-cyan-500/25">
+          <div className="stage-panel stage-corners p-6 sm:p-8 border-amber-400/30">
             <h3 className="font-display text-xl font-bold text-white">
               {data.contact.form.title}
             </h3>
 
             {signalId ? (
-              <div className="mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-6 text-center space-y-4">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/50 bg-emerald-500/20 text-emerald-300">
+              <div className="mt-6 rounded-2xl border border-amber-400/45 bg-amber-400/10 p-6 text-center space-y-4">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/50 bg-amber-400/20 text-amber-200">
                   <Check className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">
@@ -206,14 +206,14 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                   </h4>
                   <p className="text-sm text-slate-300">{data.contact.form.successSubtitle}</p>
                 </div>
-                <div className="inline-block rounded-lg border border-emerald-500/30 bg-[#060b16] px-4 py-2 font-mono text-xs text-emerald-300">
+                <div className="inline-block rounded-lg border border-amber-400/35 bg-[#07060b] px-4 py-2 font-mono text-xs text-amber-200">
                   {data.contact.form.signalIdLabel}: {signalId}
                 </div>
                 <div>
                   <button
                     type="button"
                     onClick={() => setSignalId(null)}
-                    className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-medium text-cyan-200 hover:bg-cyan-500/20"
+                    className="rounded-xl border border-amber-400/35 bg-amber-400/10 px-4 py-2 text-xs font-medium text-amber-200 hover:bg-amber-400/20"
                   >
                     {data.contact.form.resetLabel}
                   </button>
@@ -237,7 +237,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={data.contact.form.namePlaceholder}
-                      className="w-full rounded-xl border border-slate-700 bg-[#060b16] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-[#07060b] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -254,7 +254,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={data.contact.form.emailPlaceholder}
-                      className="w-full rounded-xl border border-slate-700 bg-[#060b16] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="w-full rounded-xl border border-slate-700 bg-[#07060b] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -271,8 +271,8 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                         onClick={() => setTopic(t)}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
                           topic === t
-                            ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
-                            : "border-slate-800 bg-[#060b16] text-slate-400 hover:text-slate-200"
+                            ? "border-amber-400 bg-amber-400/20 text-amber-200"
+                            : "border-slate-800 bg-[#07060b] text-slate-400 hover:text-slate-200"
                         }`}
                       >
                         {t}
@@ -296,7 +296,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={data.contact.form.messagePlaceholder}
-                    className="w-full rounded-xl border border-slate-700 bg-[#060b16] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-700 bg-[#07060b] px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-400 focus:outline-none"
                   />
                 </div>
 
@@ -309,7 +309,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-neon-cyan transition-all hover:brightness-110 disabled:opacity-60"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-rose-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-stage-gold transition-all hover:brightness-110 disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   <span>

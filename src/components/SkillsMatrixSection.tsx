@@ -41,7 +41,7 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
     <section id="skills" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="space-y-3 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
           {data.skills.eyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
@@ -59,8 +59,8 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
             onClick={() => setActiveDomain("all")}
             className={`rounded-lg border px-3 py-1 font-mono text-xs transition-all ${
               activeDomain === "all"
-                ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
-                : "border-slate-800 bg-[#0b1120] text-slate-400 hover:text-slate-200"
+                ? "border-amber-400 bg-amber-400/20 text-amber-200"
+                : "border-slate-800 bg-[#120f1c] text-slate-400 hover:text-slate-200"
             }`}
           >
             {data.skills.allLayersLabel}
@@ -79,12 +79,12 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
                 }
                 className={`relative flex items-center justify-between rounded-xl border p-4 text-left transition-all ${
                   isSelected
-                    ? "border-cyan-400/70 bg-cyan-500/10 shadow-neon-cyan"
-                    : "border-cyan-500/20 bg-[#0b1120]/70 hover:border-cyan-400/40"
+                    ? "border-amber-400/75 bg-amber-400/12 shadow-stage-gold"
+                    : "border-amber-400/20 bg-[#120f1c]/75 hover:border-amber-400/45"
                 }`}
               >
                 <div>
-                  <div className="font-mono text-[11px] text-cyan-400">
+                  <div className="font-mono text-[11px] text-amber-400">
                     LAYER {domain.step}
                   </div>
                   <div className="mt-0.5 font-display text-base font-bold text-white">
@@ -93,9 +93,9 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
                   <div className="mt-0.5 text-xs text-slate-400">{domain.shortDesc}</div>
                 </div>
                 {idx < 2 ? (
-                  <ArrowRight className="hidden md:block h-4 w-4 shrink-0 text-cyan-400/60" />
+                  <ArrowRight className="hidden md:block h-4 w-4 shrink-0 text-amber-400/70" />
                 ) : (
-                  <Layers className="hidden md:block h-4 w-4 shrink-0 text-emerald-400/70" />
+                  <Layers className="hidden md:block h-4 w-4 shrink-0 text-rose-400/80" />
                 )}
               </button>
             );
@@ -116,28 +116,28 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
                 onClick={() => setSelectedSkillId(skill.id)}
                 className={`group rounded-xl border p-4 text-left transition-all ${
                   isSelected
-                    ? "border-cyan-400 bg-cyan-500/12 shadow-neon-cyan"
-                    : "border-cyan-500/15 bg-[#0b1120]/75 hover:border-cyan-400/45"
+                    ? "border-amber-400 bg-amber-400/12 shadow-stage-gold"
+                    : "border-amber-400/15 bg-[#120f1c]/75 hover:border-amber-400/45"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-display text-sm sm:text-base font-semibold text-white group-hover:text-cyan-200">
+                    <div className="font-display text-sm sm:text-base font-semibold text-white group-hover:text-amber-200">
                       {skill.name}
                     </div>
                     <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate-400">
-                      <span className="rounded bg-slate-800/90 px-1.5 py-0.5 text-emerald-300">
+                      <span className="rounded bg-black/50 px-1.5 py-0.5 text-amber-200">
                         {skill.tier}
                       </span>
                       <span>• {skill.years}</span>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-cyan-300">
+                  <span className="font-mono text-xs font-semibold text-amber-300">
                     {skill.level}%
                   </span>
                 </div>
 
-                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90">
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/60">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
@@ -145,10 +145,10 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
                     transition={{ duration: 0.6 }}
                     className={`h-full rounded-full ${
                       skill.domain === "frontend"
-                        ? "bg-gradient-to-r from-cyan-400 to-sky-400"
+                        ? "bg-gradient-to-r from-amber-400 to-yellow-200"
                         : skill.domain === "backend"
-                          ? "bg-gradient-to-r from-emerald-400 to-cyan-400"
-                          : "bg-gradient-to-r from-violet-400 to-cyan-400"
+                          ? "bg-gradient-to-r from-rose-500 to-amber-400"
+                          : "bg-gradient-to-r from-fuchsia-500 to-amber-400"
                     }`}
                   />
                 </div>
@@ -159,20 +159,20 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
 
         {/* Sticky Live Telemetry Inspector */}
         <div className="lg:col-span-5">
-          <div className="cyber-panel hud-corners lg:sticky lg:top-24 p-6 space-y-5 border-cyan-500/30">
+          <div className="stage-panel stage-corners lg:sticky lg:top-24 p-6 space-y-5 border-amber-400/30">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase text-cyan-400">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase text-amber-400">
                 <Activity className="h-4 w-4 animate-pulse" />
                 {data.skills.inspector.title}
               </div>
-              <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+              <span className="rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] text-amber-200">
                 {selectedSkill.tier}
               </span>
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <Cpu className="h-5 w-5 text-cyan-300" />
+                <Cpu className="h-5 w-5 text-amber-300" />
                 <h3 className="font-display text-2xl font-bold text-white">
                   {selectedSkill.name}
                 </h3>
@@ -184,19 +184,19 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
 
             {/* KPIs */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-slate-800 bg-[#060b16] p-3">
+              <div className="rounded-xl border border-slate-800 bg-[#07060b] p-3">
                 <div className="font-mono text-[11px] text-slate-400">
                   {data.skills.inspector.proficiencyLabel}
                 </div>
-                <div className="mt-1 font-display text-xl font-bold text-cyan-300">
+                <div className="mt-1 font-display text-xl font-bold text-amber-300">
                   {selectedSkill.level}%
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#060b16] p-3">
+              <div className="rounded-xl border border-slate-800 bg-[#07060b] p-3">
                 <div className="font-mono text-[11px] text-slate-400">
                   {data.skills.inspector.experienceLabel}
                 </div>
-                <div className="mt-1 font-display text-xl font-bold text-emerald-300">
+                <div className="mt-1 font-display text-xl font-bold text-yellow-100">
                   {selectedSkill.years}
                 </div>
               </div>
@@ -210,7 +210,7 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
               <ul className="space-y-2">
                 {selectedSkill.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-slate-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -231,7 +231,7 @@ export function SkillsMatrixSection({ onSelectProjectById }: SkillsMatrixSection
                       key={proj.id}
                       type="button"
                       onClick={() => onSelectProjectById(proj.id)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 font-mono text-xs text-cyan-200 transition-colors hover:border-cyan-400 hover:bg-cyan-500/20"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 font-mono text-xs text-amber-200 transition-colors hover:border-amber-300 hover:bg-amber-400/20"
                     >
                       <span>{proj.title}</span>
                       <ArrowRight className="h-3 w-3" />

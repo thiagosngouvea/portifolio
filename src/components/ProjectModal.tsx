@@ -12,11 +12,11 @@ import {
   MessageSquare,
   ShieldAlert,
   Wrench,
-  X,
 } from "lucide-react";
 import { Project } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
 import { ProjectVisual } from "./ProjectVisual";
+import { RunawayCloseButton } from "./mj/RunawayCloseButton";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -64,32 +64,28 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="cyber-panel hud-corners relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-cyan-400/35 bg-[#070c17] p-6 sm:p-8 shadow-neon-cyan"
+            className="stage-panel stage-corners relative max-h-[90vh] w-full max-w-3xl overflow-y-auto border-amber-400/40 bg-[#0b0914] p-6 sm:p-8 shadow-stage-gold"
           >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={data.projects.modal.closeLabel}
-              className="absolute top-4 right-4 rounded-lg border border-slate-700 bg-slate-900/90 p-2 text-slate-300 transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
+            {/* Runaway Close Button */}
+            <RunawayCloseButton
+              onClose={onClose}
+              ariaLabel={data.projects.modal.closeLabel}
+            />
 
             {/* Header */}
-            <div className="pr-10 space-y-2">
+            <div className="pr-12 space-y-2">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 uppercase text-cyan-300">
+                <span className="rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-0.5 uppercase text-amber-200">
                   {project.category}
                 </span>
                 {project.organization && (
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-violet-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-rose-200">
                     <Building2 className="h-3 w-3" />
                     {project.organization}
                   </span>
                 )}
                 <span className="text-slate-400">• {project.year}</span>
-                <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-300">
+                <span className="rounded-md border border-yellow-200/30 bg-yellow-200/10 px-2.5 py-0.5 text-yellow-100">
                   {data.projects.modal.metricLabel}: {project.metric}
                 </span>
               </div>
@@ -109,15 +105,15 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
 
             {/* Challenge vs Solution */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4">
+              <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 p-4">
                 <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase text-rose-300">
                   <ShieldAlert className="h-4 w-4" />
                   {data.projects.modal.challengeTitle}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.challenge}</p>
               </div>
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase text-emerald-300">
+              <div className="rounded-xl border border-amber-400/25 bg-amber-400/5 p-4">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase text-amber-300">
                   <Wrench className="h-4 w-4" />
                   {data.projects.modal.solutionTitle}
                 </div>
@@ -126,15 +122,15 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
             </div>
 
             {/* Architecture Highlights */}
-            <div className="mt-6 rounded-xl border border-cyan-500/20 bg-[#0b1120]/70 p-4">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase text-cyan-300">
+            <div className="mt-6 rounded-xl border border-amber-400/20 bg-[#120f1c]/70 p-4">
+              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase text-amber-300">
                 <Layers className="h-4 w-4" />
                 {data.projects.modal.architectureTitle}
               </div>
               <ul className="mt-3 space-y-2">
                 {project.architecture.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-sm text-slate-200">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -150,7 +146,7 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 font-mono text-xs text-cyan-200"
+                    className="rounded-lg border border-amber-400/25 bg-amber-400/10 px-3 py-1 font-mono text-xs text-amber-200"
                   >
                     {tech}
                   </span>
@@ -167,7 +163,7 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-200"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#120f1c] px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-amber-400/50 hover:text-amber-200"
                     >
                       <Github className="h-4 w-4" />
                       {data.projects.modal.repoLabel}
@@ -178,7 +174,7 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:brightness-110"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:brightness-110"
                     >
                       <ExternalLink className="h-4 w-4" />
                       {data.projects.modal.liveDemoLabel}
@@ -187,7 +183,7 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
                 </div>
               ) : (
                 <>
-                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 font-mono text-xs text-slate-300">
+                  <div className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-[#120f1c]/90 px-3 py-2 font-mono text-xs text-slate-300">
                     <Lock className="h-3.5 w-3.5 text-amber-300" />
                     <span>{data.projects.modal.privateCodeBadge}</span>
                   </div>
@@ -195,7 +191,7 @@ export function ProjectModal({ project, onClose, onContactClick }: ProjectModalP
                     <button
                       type="button"
                       onClick={onContactClick}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:brightness-110"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-all hover:brightness-110"
                     >
                       <MessageSquare className="h-4 w-4" />
                       <span>{data.projects.modal.discussProjectLabel}</span>

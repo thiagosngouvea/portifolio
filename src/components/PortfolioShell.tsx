@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/context/LanguageContext";
 import { Project } from "@/data/portfolio";
-import { CyberCanvas } from "./CyberCanvas";
+import { useMJInteractions } from "@/hooks/useMJInteractions";
+import { BillieJeanFloorTrail } from "./mj/BillieJeanFloorTrail";
+import { ChoreoBanner } from "./mj/ChoreoBanner";
+import { SecretChoreosModal } from "./mj/SecretChoreosModal";
 import { Navbar } from "./Navbar";
 import { HeroSection } from "./HeroSection";
 import { ProjectsSection } from "./ProjectsSection";
@@ -16,11 +20,18 @@ import { ProjectModal } from "./ProjectModal";
 import { CommandPalette } from "./CommandPalette";
 import { Footer } from "./Footer";
 
+const MJStageOverlay = dynamic(
+  () => import("./mj/MJStageOverlay").then((mod) => mod.MJStageOverlay),
+  { ssr: false }
+);
+
 function PortfolioContent() {
+  useMJInteractions();
+
   const { data } = useLanguage();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [matrixBurst, setMatrixBurst] = useState(false);
+  const [secretsOpen, setSecretsOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const selectedProject: Project | null = selectedProjectId
@@ -48,12 +59,6 @@ function PortfolioContent() {
     showToast(data.toast.emailCopied);
   }, [data.profile.email, data.toast.emailCopied, showToast]);
 
-  const handleTriggerMatrix = useCallback(() => {
-    setMatrixBurst(true);
-    showToast(data.toast.matrixActivated);
-    window.setTimeout(() => setMatrixBurst(false), 2800);
-  }, [data.toast.matrixActivated, showToast]);
-
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -67,31 +72,24 @@ function PortfolioContent() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      {/* Background 3D/Constellation Canvas & Subtle Cyber Scanlines */}
-      <CyberCanvas matrixBurst={matrixBurst} />
-      <div aria-hidden="true" className="cyber-scanlines fixed inset-0 -z-10" />
+      {/* Billie Jean Illuminated Floor Trail & Subtle Stage Scanlines */}
+      <BillieJeanFloorTrail />
+      <div aria-hidden="true" className="stage-scanlines fixed inset-0 -z-10" />
 
-      {/* Matrix Surge Overlay */}
-      <AnimatePresence>
-        {matrixBurst && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-30 border-2 border-emerald-400/35 shadow-[inset_0_0_90px_rgba(16,255,136,0.16)]"
-          />
-        )}
-      </AnimatePresence>
+      {/* GSAP Choreography Unlock Marquee */}
+      <ChoreoBanner />
 
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <Navbar
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenSecrets={() => setSecretsOpen(true)}
+      />
 
       <main className="flex-1">
         <HeroSection
           onNavigate={handleNavigate}
           onSelectProject={(id) => setSelectedProjectId(id)}
           onOpenPalette={() => setPaletteOpen(true)}
-          onTriggerMatrix={handleTriggerMatrix}
+          onOpenSecrets={() => setSecretsOpen(true)}
         />
 
         <ProjectsSection onSelectProject={(project) => setSelectedProjectId(project.id)} />
@@ -105,7 +103,13 @@ function PortfolioContent() {
         <ContactSection onCopyEmail={handleCopyEmail} />
       </main>
 
-      <Footer onOpenPalette={() => setPaletteOpen(true)} />
+      <Footer
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenSecrets={() => setSecretsOpen(true)}
+      />
+
+      {/* Persistent Interactive 3D Three.js MJ Stage */}
+      <MJStageOverlay onOpenSecrets={() => setSecretsOpen(true)} />
 
       <ProjectModal
         project={selectedProject}
@@ -116,16 +120,21 @@ function PortfolioContent() {
         }}
       />
 
+      <SecretChoreosModal
+        open={secretsOpen}
+        onClose={() => setSecretsOpen(false)}
+      />
+
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onNavigate={handleNavigate}
         onSelectProject={(project) => setSelectedProjectId(project.id)}
         onCopyEmail={handleCopyEmail}
-        onTriggerMatrix={handleTriggerMatrix}
+        onOpenSecrets={() => setSecretsOpen(true)}
       />
 
-      {/* Floating Cyber Toast */}
+      {/* Floating Gold Stage Toast */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
@@ -133,9 +142,9 @@ function PortfolioContent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             role="status"
-            className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-[#070c17]/95 px-4 py-2.5 font-mono text-xs text-emerald-300 shadow-neon-emerald backdrop-blur-md"
+            className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-amber-400/50 bg-[#120f1c]/95 px-4 py-2.5 font-mono text-xs text-amber-200 shadow-stage-gold backdrop-blur-md"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" />
             <span>{toastMessage}</span>
           </motion.div>
         )}

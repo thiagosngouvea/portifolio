@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Thiago Gouvêa | Software Engineer & Full Stack Developer",
+  title: "Thiago Gouvêa | Full Stack Developer — Moonwalk Edition",
   description:
-    "Portfólio de Thiago Gouvêa — Engenheiro de Software Full Stack construindo aplicações web e mobile desde 2021 com React, React Native, Next.js, Node.js, TypeScript, APIs, automação e integrações com IA (MCP & WebMCP).",
+    "Portfólio interativo de Thiago Gouvêa (Moonwalk Edition) — Engenheiro de Software Full Stack Web & Mobile (React, React Native, Next.js, Node.js, TypeScript, MCP & IA) com experiência 3D em Three.js, React Three Fiber, GSAP e Zustand.",
 };
 
 export default function RootLayout({
@@ -22,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#05070d] text-slate-100 font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-200">
+      <body className="bg-[#07060b] text-slate-100 font-sans antialiased selection:bg-amber-400/30 selection:text-amber-200">
         {children}
       </body>
     </html>

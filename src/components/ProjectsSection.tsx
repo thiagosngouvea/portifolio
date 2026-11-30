@@ -43,7 +43,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     <section id="projects" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="space-y-3 max-w-3xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
           {data.projects.eyebrow}
         </p>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
@@ -70,7 +70,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   <motion.span
                     layoutId="projectFilterPill"
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 shadow-neon-cyan"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-rose-400 shadow-stage-gold"
                   />
                 )}
                 <span className="relative z-10">{cat.label}</span>
@@ -87,14 +87,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={data.projects.searchPlaceholder}
-            className="w-full rounded-xl border border-cyan-500/20 bg-[#0b1120]/85 py-2.5 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-400/60 focus:outline-none"
+            className="w-full rounded-xl border border-amber-400/20 bg-[#120f1c]/85 py-2.5 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 focus:border-amber-400/60 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="mt-10 cyber-panel p-10 text-center text-slate-400">
+        <div className="mt-10 stage-panel p-10 text-center text-slate-400">
           {data.projects.emptyState}
         </div>
       ) : (
@@ -116,29 +116,29 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   onSelectProject(project);
                 }
               }}
-              className="cyber-panel spotlight-card group flex cursor-pointer flex-col justify-between p-5 transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
+              className="stage-panel billie-spotlight-card group flex cursor-pointer flex-col justify-between p-5 transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-amber-400/60"
             >
               <div>
                 <ProjectVisual type={project.visualType} compact />
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded-md border border-cyan-500/25 bg-cyan-500/10 px-2 py-0.5 uppercase text-cyan-300">
+                    <span className="rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 uppercase text-amber-200">
                       {project.category}
                     </span>
                     {project.organization && (
-                      <span className="rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-violet-200">
+                      <span className="rounded-md border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-rose-200">
                         {project.organization}
                       </span>
                     )}
                   </div>
-                  <span className="flex items-center gap-1 text-emerald-300">
+                  <span className="flex items-center gap-1 text-amber-200">
                     <Sparkles className="h-3 w-3 shrink-0" />
                     <span className="truncate">{project.metric}</span>
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-display text-xl font-bold text-white transition-colors group-hover:text-cyan-300">
+                <h3 className="mt-3 font-display text-xl font-bold text-white transition-colors group-hover:text-amber-300">
                   {project.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-300/90">
@@ -151,19 +151,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {project.stack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-slate-800 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                      className="rounded-md border border-slate-800 bg-black/50 px-2 py-0.5 font-mono text-[11px] text-slate-300"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.stack.length > 4 && (
-                    <span className="rounded-md border border-slate-800 bg-slate-900/90 px-2 py-0.5 font-mono text-[11px] text-slate-400">
+                    <span className="rounded-md border border-slate-800 bg-black/50 px-2 py-0.5 font-mono text-[11px] text-slate-400">
                       +{project.stack.length - 4}
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-800/80 pt-3 font-mono text-xs text-cyan-300">
+                <div className="flex items-center justify-between border-t border-amber-400/15 pt-3 font-mono text-xs text-amber-300">
                   <span>{data.projects.inspectLabel}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>

@@ -229,6 +229,36 @@ export interface PortfolioData {
     emailCopied: string;
     matrixActivated: string;
   };
+  mj: {
+    stageTag: string;
+    modeLabels: Record<
+      "idle" | "moonwalk" | "dance" | "impatient" | "lean" | "spin" | "thriller" | "toeStand" | "dodge",
+      string
+    >;
+    impatientLines: string[];
+    dodgeTaunts: string[];
+    dodgeSurrender: string;
+    heroInteractiveTitle: string;
+    heroTriggers: { trigger: string; reaction: string }[];
+    secrets: {
+      title: string;
+      subtitle: string;
+      unlockedLabel: string;
+      lockedLabel: string;
+      replayLabel: string;
+      hintFooter: string;
+      unlockAllLabel: string;
+    };
+    paletteActions: {
+      spin: string;
+      lean: string;
+      thriller: string;
+      toeStand: string;
+      soundOn: string;
+      soundOff: string;
+      openSecrets: string;
+    };
+  };
 }
 
 export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
@@ -259,7 +289,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       langToggleLabel: "Alternar idioma",
     },
     hero: {
-      statusLabel: "SYSTEM ONLINE • CARUARU, PE • FULL STACK",
+      statusLabel: "ON STAGE • CARUARU, PE • MOONWALK EDITION",
       greeting: "Olá, eu sou Thiago Gouvêa",
       headlinePrefix: "Engenharia Full Stack para ",
       headlineHighlight: "Web, Mobile, Automação e IA",
@@ -281,24 +311,25 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       ],
     },
     terminal: {
-      title: "thiago@gouvea: ~/portfolio",
+      title: "thiago@moonwalk: ~/backstage",
       welcomeLines: [
-        "BOOT :: Thiago Gouvêa — Software Engineer | Full Stack Developer.",
-        "HINT :: Digite 'help' ou clique em um comando rápido abaixo.",
+        "BOOT :: Thiago Gouvêa — Moonwalk Edition (Three.js + R3F + GSAP + Zustand).",
+        "HINT :: Digite 'help' ou teste segredos como 'heehee', 'smooth' ou 'thriller'.",
       ],
-      placeholder: "digite um comando (ex: help, projects, education)...",
-      quickCommands: ["help", "whoami", "projects", "skills", "education", "matrix"],
+      placeholder: "comando ou segredo (ex: help, heehee, smooth, projects)...",
+      quickCommands: ["help", "heehee", "smooth", "thriller", "projects", "education"],
       helpText: [
-        "Comandos disponíveis:",
+        "Comandos do Portfólio:",
         "  whoami        -> Resumo profissional de Thiago Gouvêa",
         "  projects      -> Lista os cases e entregas em produção",
         "  open <id>     -> Abre detalhes (ex: open sendapi-mcp)",
         "  skills        -> Mostra as camadas Frontend, Backend & Tools",
         "  experience    -> Navega para trajetória profissional",
-        "  education     -> Exibe formação acadêmica",
+        "  education     -> Exibe formação acadêmica (Unifavip Wyden)",
         "  goto <seção>  -> Ir para hero|projects|skills|experience|contact",
         "  lang          -> Alterna entre PT-BR e EN",
-        "  matrix        -> Dispara pulso cyber no canvas 3D",
+        "Comandos Secretos MJ:",
+        "  heehee | smooth | thriller | billie | king | choreos",
         "  clear         -> Limpa o console",
       ],
       whoamiText: [
@@ -935,14 +966,67 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       footerHint: "↑↓ navegar • Enter executar • Esc fechar",
     },
     footer: {
-      status: "NODE ATIVO • NEXT.JS 15 + TYPESCRIPT",
-      builtWith: "Portfólio de Thiago Gouvêa — Software Engineer | Full Stack Developer.",
+      status: "ON STAGE • THREE.JS + R3F + GSAP + ZUSTAND",
+      builtWith: "Portfólio de Thiago Gouvêa — Full Stack Developer (Moonwalk Edition).",
       copyright: "© 2026 Thiago Gouvêa. Caruaru, PE — Brasil.",
       backToTop: "Topo",
     },
     toast: {
       emailCopied: "E-mail thiagonunes026@gmail.com copiado!",
-      matrixActivated: "Pulso Cyber Matrix ativado!",
+      matrixActivated: "Pulso Billie Jean ativado!",
+    },
+    mj: {
+      stageTag: "PALCO 3D INTERATIVO",
+      modeLabels: {
+        idle: "NO PALCO",
+        moonwalk: "MOONWALK",
+        dance: "DANÇANDO",
+        impatient: "IMPACIENTE",
+        lean: "LEAN 45°",
+        spin: "GIRO 360°",
+        thriller: "THRILLER",
+        toeStand: "TIP-TOE",
+        dodge: "DESVIOU!",
+      },
+      impatientLines: [
+        "Bate o pé... ei, ainda aí?",
+        "Sem ritmo? Rola a página!",
+        "Hee-hee... clica 3x pra dançar!",
+      ],
+      dodgeTaunts: [
+        "Hee-hee! Não tão rápido!",
+        "Shamone! Quase pegou!",
+        "Smooth Criminal! Última chance...",
+      ],
+      dodgeSurrender: "Ok, pode fechar! 😉",
+      heroInteractiveTitle: "Palco Interativo MJ — Tudo reage a você:",
+      heroTriggers: [
+        { trigger: "Cursor", reaction: "Rastro Billie Jean no piso" },
+        { trigger: "Rolar página", reaction: "Moonwalk em tempo real" },
+        { trigger: "3+ Cliques", reaction: "Modo Dança + Batida" },
+        { trigger: "Ficar parado", reaction: "Bate o pé impaciente" },
+        { trigger: "Fechar modal", reaction: "Botão foge do mouse" },
+        { trigger: "Segredos", reaction: "heehee • smooth • thriller" },
+      ],
+      secrets: {
+        title: "Coreografias Secretas",
+        subtitle:
+          "Digite os códigos secretos em qualquer lugar da página ou no Terminal Backstage para desbloquear passos icônicos no palco 3D.",
+        unlockedLabel: "Desbloqueada",
+        lockedLabel: "Bloqueada",
+        replayLabel: "Executar no Palco",
+        hintFooter: 'Dica extra: tente digitar "king" ou o Código Konami!',
+        unlockAllLabel: "Desbloquear Todas (king)",
+      },
+      paletteActions: {
+        spin: "Coreografia: Giro 360° (heehee)",
+        lean: "Coreografia: Inclinação 45° Smooth Criminal (smooth)",
+        thriller: "Coreografia: Thriller Groove (thriller)",
+        toeStand: "Coreografia: Billie Jean Tip-Toe (billie)",
+        soundOn: "Ativar efeitos sonoros do palco",
+        soundOff: "Silenciar efeitos sonoros do palco",
+        openSecrets: "Abrir Coreografias Secretas",
+      },
     },
   },
   en: {
@@ -972,7 +1056,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       langToggleLabel: "Switch language",
     },
     hero: {
-      statusLabel: "SYSTEM ONLINE • CARUARU, BR • FULL STACK",
+      statusLabel: "ON STAGE • CARUARU, BR • MOONWALK EDITION",
       greeting: "Hi, I'm Thiago Gouvêa",
       headlinePrefix: "Full Stack Engineering for ",
       headlineHighlight: "Web, Mobile, Automation & AI",
@@ -994,24 +1078,25 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       ],
     },
     terminal: {
-      title: "thiago@gouvea: ~/portfolio",
+      title: "thiago@moonwalk: ~/backstage",
       welcomeLines: [
-        "BOOT :: Thiago Gouvêa — Software Engineer | Full Stack Developer.",
-        "HINT :: Type 'help' or click any quick command chip below.",
+        "BOOT :: Thiago Gouvêa — Moonwalk Edition (Three.js + R3F + GSAP + Zustand).",
+        "HINT :: Type 'help' or try secret codes like 'heehee', 'smooth', or 'thriller'.",
       ],
-      placeholder: "type a command (e.g. help, projects, education)...",
-      quickCommands: ["help", "whoami", "projects", "skills", "education", "matrix"],
+      placeholder: "command or secret (e.g. help, heehee, smooth, projects)...",
+      quickCommands: ["help", "heehee", "smooth", "thriller", "projects", "education"],
       helpText: [
-        "Available commands:",
+        "Portfolio Commands:",
         "  whoami        -> Quick overview about Thiago Gouvêa",
         "  projects      -> List production engineering cases",
         "  open <id>     -> Open case modal (e.g. open sendapi-mcp)",
         "  skills        -> View Frontend, Backend & Tools layers",
         "  experience    -> Jump to career timeline",
-        "  education     -> Print academic background",
+        "  education     -> Print academic background (Unifavip Wyden)",
         "  goto <sec>    -> Jump to hero|projects|skills|experience|contact",
         "  lang          -> Toggle PT-BR / EN",
-        "  matrix        -> Trigger 3D neural grid surge",
+        "Secret MJ Commands:",
+        "  heehee | smooth | thriller | billie | king | choreos",
         "  clear         -> Clear terminal output",
       ],
       whoamiText: [
@@ -1648,14 +1733,67 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioData> = {
       footerHint: "↑↓ navigate • Enter run • Esc close",
     },
     footer: {
-      status: "NODE ACTIVE • NEXT.JS 15 + TYPESCRIPT",
-      builtWith: "Portfolio of Thiago Gouvêa — Software Engineer | Full Stack Developer.",
+      status: "ON STAGE • THREE.JS + R3F + GSAP + ZUSTAND",
+      builtWith: "Portfolio of Thiago Gouvêa — Full Stack Developer (Moonwalk Edition).",
       copyright: "© 2026 Thiago Gouvêa. Caruaru, Pernambuco — Brazil.",
       backToTop: "Top",
     },
     toast: {
       emailCopied: "Email thiagonunes026@gmail.com copied!",
-      matrixActivated: "Cyber Matrix pulse activated!",
+      matrixActivated: "Billie Jean Floor Pulse activated!",
+    },
+    mj: {
+      stageTag: "3D INTERACTIVE STAGE",
+      modeLabels: {
+        idle: "ON STAGE",
+        moonwalk: "MOONWALK",
+        dance: "DANCING",
+        impatient: "IMPATIENT",
+        lean: "45° LEAN",
+        spin: "360° SPIN",
+        thriller: "THRILLER",
+        toeStand: "TIP-TOE",
+        dodge: "DODGED!",
+      },
+      impatientLines: [
+        "Tapping foot... still there?",
+        "No groove? Scroll the page!",
+        "Hee-hee... click 3x to dance!",
+      ],
+      dodgeTaunts: [
+        "Hee-hee! Not so fast!",
+        "Shamone! Almost got me!",
+        "Smooth Criminal! Last dodge...",
+      ],
+      dodgeSurrender: "Alright, you got me! 😉",
+      heroInteractiveTitle: "MJ Interactive Stage — Everything reacts to you:",
+      heroTriggers: [
+        { trigger: "Cursor", reaction: "Billie Jean lit floor trail" },
+        { trigger: "Scroll page", reaction: "Live 3D Moonwalk" },
+        { trigger: "3+ Clicks", reaction: "Dance Mode + Beat Pulse" },
+        { trigger: "Stay idle", reaction: "Impatient foot tapping" },
+        { trigger: "Close modal", reaction: "Button dodges pointer" },
+        { trigger: "Secret codes", reaction: "heehee • smooth • thriller" },
+      ],
+      secrets: {
+        title: "Secret Choreographies",
+        subtitle:
+          "Type secret codes anywhere on the page or inside the Backstage Terminal to unlock iconic moves on the 3D stage.",
+        unlockedLabel: "Unlocked",
+        lockedLabel: "Locked",
+        replayLabel: "Perform on Stage",
+        hintFooter: 'Bonus hint: try typing "king" or the Konami Code!',
+        unlockAllLabel: "Unlock All (king)",
+      },
+      paletteActions: {
+        spin: "Choreography: 360° Spin (heehee)",
+        lean: "Choreography: Smooth Criminal 45° Lean (smooth)",
+        thriller: "Choreography: Thriller Groove (thriller)",
+        toeStand: "Choreography: Billie Jean Tip-Toe (billie)",
+        soundOn: "Enable stage sound effects",
+        soundOff: "Mute stage sound effects",
+        openSecrets: "Open Secret Choreographies",
+      },
     },
   },
 };

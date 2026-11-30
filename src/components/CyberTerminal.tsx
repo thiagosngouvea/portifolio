@@ -3,11 +3,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Terminal as TerminalIcon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { CHOREOS, useMJStore } from "@/store/useMJStore";
 
 interface CyberTerminalProps {
   onNavigate: (sectionId: string) => void;
   onSelectProject: (projectId: string) => void;
-  onTriggerMatrix: () => void;
+  onOpenSecrets: () => void;
 }
 
 interface LogLine {
@@ -27,14 +28,21 @@ const VALID_COMMANDS = [
   "goto",
   "open",
   "lang",
-  "matrix",
+  "heehee",
+  "smooth",
+  "annie",
+  "thriller",
+  "billie",
+  "moonwalk",
+  "king",
+  "choreos",
   "clear",
 ];
 
 export function CyberTerminal({
   onNavigate,
   onSelectProject,
-  onTriggerMatrix,
+  onOpenSecrets,
 }: CyberTerminalProps) {
   const { lang, toggleLang, data } = useLanguage();
   const [mounted, setMounted] = useState(false);
@@ -103,7 +111,7 @@ export function CyberTerminal({
     const cmd = parts[0].toLowerCase();
     const arg = parts.slice(1).join(" ").toLowerCase();
 
-    appendLines([{ kind: "input", text: `thiago@gouvea:~$ ${trimmed}` }]);
+    appendLines([{ kind: "input", text: `thiago@moonwalk:~$ ${trimmed}` }]);
 
     if (cmd === "clear") {
       setLogs([]);
@@ -123,6 +131,44 @@ export function CyberTerminal({
     if (cmd === "education") {
       appendLines(data.terminal.educationText.map((line) => ({ kind: "accent", text: line })));
       onNavigate("education");
+      return;
+    }
+
+    if (cmd === "choreos") {
+      const unlocked = useMJStore.getState().unlockedChoreos;
+      appendLines([
+        {
+          kind: "accent",
+          text: `${unlocked.length}/${CHOREOS.length} ${data.mj.secrets.unlockedLabel} — opening backstage...`,
+        },
+      ]);
+      onOpenSecrets();
+      return;
+    }
+
+    // Secret MJ choreography commands
+    const secretRes = useMJStore.getState().runSecretCommand(cmd);
+    if (secretRes.matched) {
+      if (secretRes.unlockedAll) {
+        appendLines([
+          {
+            kind: "accent",
+            text:
+              lang === "pt"
+                ? "KING OF POP :: Todas as 4 coreografias desbloqueadas no palco 3D!"
+                : "KING OF POP :: All 4 choreographies unlocked on the 3D stage!",
+          },
+        ]);
+      } else if (secretRes.choreo) {
+        appendLines([
+          {
+            kind: "accent",
+            text: `STAGE :: ${secretRes.choreo.callout} (${
+              lang === "pt" ? secretRes.choreo.titlePt : secretRes.choreo.titleEn
+            })`,
+          },
+        ]);
+      }
       return;
     }
 
@@ -205,12 +251,6 @@ export function CyberTerminal({
       return;
     }
 
-    if (cmd === "matrix") {
-      appendLines([{ kind: "accent", text: data.terminal.matrixText }]);
-      onTriggerMatrix();
-      return;
-    }
-
     if (cmd === "lang") {
       const nextLang = lang === "pt" ? "EN" : "PT-BR";
       toggleLang();
@@ -265,20 +305,20 @@ export function CyberTerminal({
   return (
     <div
       onClick={() => inputRef.current?.focus()}
-      className="cyber-panel hud-corners flex h-full min-h-[370px] flex-col overflow-hidden border-cyan-500/30 shadow-neon-cyan"
+      className="stage-panel stage-corners flex h-full min-h-[380px] flex-col overflow-hidden border-amber-400/35 shadow-stage-gold"
     >
       {/* Terminal Top Bar */}
-      <div className="flex items-center justify-between border-b border-cyan-500/20 bg-[#070c18]/95 px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-amber-400/20 bg-[#0b0913]/95 px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-500/85" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
+          <span className="h-2.5 w-2.5 rounded-full bg-yellow-100/80" />
           <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-slate-300">
-            <TerminalIcon className="h-3.5 w-3.5 text-cyan-400" />
+            <TerminalIcon className="h-3.5 w-3.5 text-amber-400" />
             {data.terminal.title}
           </span>
         </div>
-        <span className="font-mono text-[11px] text-cyan-400/80">
+        <span className="font-mono text-[11px] text-amber-300/85">
           {mounted ? clock : "--:--:--"}
         </span>
       </div>
@@ -293,13 +333,13 @@ export function CyberTerminal({
             key={line.id}
             className={
               line.kind === "input"
-                ? "text-cyan-300 font-semibold"
+                ? "text-amber-300 font-semibold"
                 : line.kind === "accent"
-                  ? "text-emerald-300"
+                  ? "text-yellow-200"
                   : line.kind === "error"
                     ? "text-rose-400"
                     : line.kind === "system"
-                      ? "text-violet-300"
+                      ? "text-rose-300"
                       : "text-slate-300 whitespace-pre-wrap"
             }
           >
@@ -309,7 +349,7 @@ export function CyberTerminal({
       </div>
 
       {/* Quick Chips */}
-      <div className="flex flex-wrap gap-1.5 border-t border-slate-800/80 bg-[#070c18]/60 px-4 py-2">
+      <div className="flex flex-wrap gap-1.5 border-t border-amber-400/15 bg-[#0b0913]/70 px-4 py-2">
         {data.terminal.quickCommands.map((cmd) => (
           <button
             key={cmd}
@@ -318,7 +358,7 @@ export function CyberTerminal({
               e.stopPropagation();
               runCommand(cmd);
             }}
-            className="rounded-md border border-cyan-500/20 bg-cyan-500/5 px-2 py-0.5 font-mono text-[11px] text-cyan-300 transition-colors hover:border-cyan-400/60 hover:bg-cyan-500/15"
+            className="rounded-md border border-amber-400/25 bg-amber-400/5 px-2 py-0.5 font-mono text-[11px] text-amber-200 transition-colors hover:border-amber-300/60 hover:bg-amber-400/15"
           >
             {cmd}
           </button>
@@ -326,8 +366,8 @@ export function CyberTerminal({
       </div>
 
       {/* Command Prompt */}
-      <div className="flex items-center gap-2 border-t border-cyan-500/20 bg-[#050811] px-4 py-2.5 font-mono text-xs">
-        <span className="shrink-0 text-emerald-400">thiago@gouvea:~$</span>
+      <div className="flex items-center gap-2 border-t border-amber-400/20 bg-[#07060b] px-4 py-2.5 font-mono text-xs">
+        <span className="shrink-0 text-rose-400">thiago@moonwalk:~$</span>
         <input
           ref={inputRef}
           type="text"
@@ -335,7 +375,7 @@ export function CyberTerminal({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={data.terminal.placeholder}
-          aria-label="Interactive portfolio terminal"
+          aria-label="Interactive MJ backstage terminal"
           className="w-full bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none"
         />
       </div>

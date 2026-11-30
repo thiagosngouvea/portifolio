@@ -11,10 +11,12 @@ import {
   MessageCircle,
   Search,
   Sparkles,
-  X,
+  Volume2,
 } from "lucide-react";
 import { Project } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
+import { useMJStore } from "@/store/useMJStore";
+import { RunawayCloseButton } from "./mj/RunawayCloseButton";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -22,7 +24,7 @@ interface CommandPaletteProps {
   onNavigate: (id: string) => void;
   onSelectProject: (project: Project) => void;
   onCopyEmail: () => void;
-  onTriggerMatrix: () => void;
+  onOpenSecrets: () => void;
 }
 
 interface PaletteItem {
@@ -40,9 +42,13 @@ export function CommandPalette({
   onNavigate,
   onSelectProject,
   onCopyEmail,
-  onTriggerMatrix,
+  onOpenSecrets,
 }: CommandPaletteProps) {
   const { toggleLang, data } = useLanguage();
+  const soundEnabled = useMJStore((s) => s.soundEnabled);
+  const toggleSound = useMJStore((s) => s.toggleSound);
+  const runSecretCommand = useMJStore((s) => s.runSecretCommand);
+
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -53,7 +59,7 @@ export function CommandPalette({
       group: data.palette.groups.navigation,
       label: nav.label,
       meta: `#${nav.id}`,
-      icon: <Compass className="h-4 w-4 text-cyan-400" />,
+      icon: <Compass className="h-4 w-4 text-amber-400" />,
       run: () => {
         onNavigate(nav.id);
         onClose();
@@ -65,19 +71,82 @@ export function CommandPalette({
       group: data.palette.groups.projects,
       label: proj.title,
       meta: proj.stack.slice(0, 3).join(" • "),
-      icon: <FolderGit2 className="h-4 w-4 text-emerald-400" />,
+      icon: <FolderGit2 className="h-4 w-4 text-yellow-200" />,
       run: () => {
         onSelectProject(proj);
         onClose();
       },
     }));
 
+    const mjItems: PaletteItem[] = [
+      {
+        id: "mj-spin",
+        group: data.mj.stageTag,
+        label: data.mj.paletteActions.spin,
+        icon: <Sparkles className="h-4 w-4 text-amber-300" />,
+        run: () => {
+          runSecretCommand("heehee");
+          onClose();
+        },
+      },
+      {
+        id: "mj-lean",
+        group: data.mj.stageTag,
+        label: data.mj.paletteActions.lean,
+        icon: <Sparkles className="h-4 w-4 text-amber-300" />,
+        run: () => {
+          runSecretCommand("smooth");
+          onClose();
+        },
+      },
+      {
+        id: "mj-thriller",
+        group: data.mj.stageTag,
+        label: data.mj.paletteActions.thriller,
+        icon: <Sparkles className="h-4 w-4 text-rose-400" />,
+        run: () => {
+          runSecretCommand("thriller");
+          onClose();
+        },
+      },
+      {
+        id: "mj-toestand",
+        group: data.mj.stageTag,
+        label: data.mj.paletteActions.toeStand,
+        icon: <Sparkles className="h-4 w-4 text-yellow-200" />,
+        run: () => {
+          runSecretCommand("billie");
+          onClose();
+        },
+      },
+      {
+        id: "mj-secrets",
+        group: data.mj.stageTag,
+        label: data.mj.paletteActions.openSecrets,
+        icon: <Sparkles className="h-4 w-4 text-amber-400" />,
+        run: () => {
+          onClose();
+          onOpenSecrets();
+        },
+      },
+      {
+        id: "mj-sound",
+        group: data.mj.stageTag,
+        label: soundEnabled ? data.mj.paletteActions.soundOff : data.mj.paletteActions.soundOn,
+        icon: <Volume2 className="h-4 w-4 text-amber-300" />,
+        run: () => {
+          toggleSound();
+          onClose();
+        },
+      },
+    ];
+
     const actionItems: PaletteItem[] = [
       {
         id: "act-lang",
         group: data.palette.groups.actions,
         label: data.palette.actions.toggleLang,
-        icon: <Globe className="h-4 w-4 text-violet-400" />,
+        icon: <Globe className="h-4 w-4 text-rose-400" />,
         run: () => {
           toggleLang();
           onClose();
@@ -87,19 +156,9 @@ export function CommandPalette({
         id: "act-email",
         group: data.palette.groups.actions,
         label: data.palette.actions.copyEmail,
-        icon: <Copy className="h-4 w-4 text-cyan-400" />,
+        icon: <Copy className="h-4 w-4 text-amber-400" />,
         run: () => {
           onCopyEmail();
-          onClose();
-        },
-      },
-      {
-        id: "act-matrix",
-        group: data.palette.groups.actions,
-        label: data.palette.actions.triggerMatrix,
-        icon: <Sparkles className="h-4 w-4 text-emerald-400" />,
-        run: () => {
-          onTriggerMatrix();
           onClose();
         },
       },
@@ -107,7 +166,7 @@ export function CommandPalette({
         id: "act-whatsapp",
         group: data.palette.groups.actions,
         label: data.palette.actions.openWhatsapp,
-        icon: <MessageCircle className="h-4 w-4 text-emerald-400" />,
+        icon: <MessageCircle className="h-4 w-4 text-amber-300" />,
         run: () => {
           window.open(data.profile.whatsappUrl, "_blank", "noopener,noreferrer");
           onClose();
@@ -139,8 +198,19 @@ export function CommandPalette({
         : []),
     ];
 
-    return [...navItems, ...projectItems, ...actionItems];
-  }, [data, onNavigate, onSelectProject, onCopyEmail, onTriggerMatrix, toggleLang, onClose]);
+    return [...navItems, ...mjItems, ...projectItems, ...actionItems];
+  }, [
+    data,
+    soundEnabled,
+    onNavigate,
+    onSelectProject,
+    onCopyEmail,
+    onOpenSecrets,
+    toggleLang,
+    toggleSound,
+    runSecretCommand,
+    onClose,
+  ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -202,7 +272,7 @@ export function CommandPalette({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-4 pt-20 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-sm"
         >
           <motion.div
             role="dialog"
@@ -214,11 +284,11 @@ export function CommandPalette({
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="cyber-panel w-full max-w-xl overflow-hidden border-cyan-400/40 bg-[#070c17] shadow-neon-cyan"
+            className="stage-panel relative w-full max-w-xl overflow-hidden border-amber-400/45 bg-[#0b0914] shadow-stage-gold"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 border-b border-slate-800 px-4 py-3.5">
-              <Search className="h-4 w-4 text-cyan-400" />
+            <div className="relative flex items-center gap-3 border-b border-slate-800 px-4 py-3.5 pr-14">
+              <Search className="h-4 w-4 text-amber-400" />
               <input
                 ref={inputRef}
                 type="text"
@@ -230,14 +300,11 @@ export function CommandPalette({
                 placeholder={data.palette.placeholder}
                 className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
               />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close Command Palette"
-                className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <RunawayCloseButton
+                onClose={onClose}
+                ariaLabel="Close Command Palette"
+                className="absolute top-2 right-2.5"
+              />
             </div>
 
             {/* Results */}
@@ -257,7 +324,7 @@ export function CommandPalette({
                       onClick={item.run}
                       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                         isActive
-                          ? "bg-cyan-500/15 text-white border border-cyan-500/30"
+                          ? "bg-amber-400/15 text-white border border-amber-400/35"
                           : "text-slate-300 border border-transparent hover:bg-white/5"
                       }`}
                     >
@@ -282,7 +349,7 @@ export function CommandPalette({
             </div>
 
             {/* Footer Hint */}
-            <div className="border-t border-slate-800 bg-[#050811] px-4 py-2 font-mono text-[11px] text-slate-400">
+            <div className="border-t border-slate-800 bg-[#07060b] px-4 py-2 font-mono text-[11px] text-slate-400">
               {data.palette.footerHint}
             </div>
           </motion.div>

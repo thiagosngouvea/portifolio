@@ -10,16 +10,20 @@ const config: Config = {
         mono: ["JetBrains Mono", "Cascadia Code", "Fira Code", "monospace"],
       },
       colors: {
-        "cyber-bg": "#05070d",
-        "cyber-surface": "#0b1120",
-        "cyber-cyan": "#00f0ff",
-        "cyber-emerald": "#10ff88",
-        "cyber-violet": "#a855f7",
+        "mj-bg": "#07060b",
+        "mj-surface": "#120f1c",
+        "mj-gold": "#f5c542",
+        "mj-crimson": "#e11d48",
+        "mj-silver": "#f8fafc",
+        "mj-magenta": "#c026d3",
       },
       boxShadow: {
-        "neon-cyan": "0 0 24px rgba(0, 240, 255, 0.28), inset 0 0 12px rgba(0, 240, 255, 0.08)",
-        "neon-emerald": "0 0 24px rgba(16, 255, 136, 0.24), inset 0 0 12px rgba(16, 255, 136, 0.08)",
-        "neon-violet": "0 0 24px rgba(168, 85, 247, 0.28), inset 0 0 12px rgba(168, 85, 247, 0.08)",
+        "stage-gold":
+          "0 0 26px rgba(245, 197, 66, 0.28), inset 0 0 14px rgba(245, 197, 66, 0.08)",
+        "stage-crimson":
+          "0 0 26px rgba(225, 29, 72, 0.28), inset 0 0 14px rgba(225, 29, 72, 0.08)",
+        "stage-spotlight":
+          "0 0 40px rgba(248, 250, 252, 0.2), inset 0 0 18px rgba(245, 197, 66, 0.12)",
       },
       animation: {
         "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
